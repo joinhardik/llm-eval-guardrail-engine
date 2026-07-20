@@ -1,12 +1,22 @@
+# params.yaml
+
 eval_criteria:
   min_semantic_similarity: 0.85
   max_hallucination_score: 0.15
   enforce_strict_json: true
 
 generation:
-  concurrency_limit: 5
-  judge_model: "gemini-2.5-flash"
+  # Provider & Endpoint Configuration (Local Execution)
+  provider: "ollama"
+  judge_model: "gemma3:12b"
+  base_url: "http://localhost:11434"
+
+  # Lower concurrency limit to prevent local GPU VRAM/RAM OOM errors during batch runs
+  concurrency_limit: 2
+
+  # Inference parameters
   temperature: 0.0
+  request_timeout_sec: 60.0 # Increased for local inference latency
 
 dataset:
   golden_set_path: "data/raw/golden_set.json"
