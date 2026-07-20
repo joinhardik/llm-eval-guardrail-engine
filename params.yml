@@ -1,0 +1,12 @@
+eval_criteria:
+  min_semantic_similarity: 0.85
+  max_hallucination_score: 0.15
+  enforce_strict_json: true
+
+generation:
+  concurrency_limit: 5
+  judge_model: "gemini-2.5-flash"
+  temperature: 0.0
+
+dataset:
+  golden_set_path: "data/raw/golden_set.json"

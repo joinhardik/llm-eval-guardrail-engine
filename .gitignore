@@ -1,0 +1,15 @@
+# Python temporary files
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Ignore raw data files, but allow DVC pointer files and .gitkeep
+data/raw/*
+!data/raw/*.dvc
+!data/raw/.gitkeep
+!data/raw/.gitignore
+
+# Ignore logs
+logs/
+EOF
