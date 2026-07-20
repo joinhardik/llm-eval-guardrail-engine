@@ -1,0 +1,5 @@
+outs:
+- md5: 6ab300986a5af2f2d65a9f8ae8dbc0b5
+  size: 1001
+  hash: md5
+  path: golden_set.json
