@@ -20,4 +20,4 @@ def main() -> None:
     print(metrics.stdout)
 
 if __name__ == "__main__":
-    main()
+    main() 
