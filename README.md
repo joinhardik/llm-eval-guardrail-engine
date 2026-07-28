@@ -40,3 +40,14 @@ Using a Directed Acyclic Graph (DAG) managed by **Data Version Control (DVC)**, 
       │  Throws RegressionException  │         │  Writes metrics/eval.json    │
       │  Blocks PR Merge Action      │         │  Updates dvc.lock & Commits  │
       └──────────────────────────────┘         └──────────────────────────────┘
+
+
+ey Technical Features
+High-Concurrency Async Architecture: Utilizes Python's asyncio and semaphore bounds (asyncio.Semaphore) to execute high-volume downstream inference requests cleanly, optimizing network performance while avoiding API rate limits.
+Deterministic Evaluation Pipeline: Structured with three isolated steps (Generate → Evaluate → Assert Safety) declared via a reproducible dvc.yaml DAG. Pipeline stages are skipped dynamically when input parameters or model code remain unchanged.
+Multi-Layer Quality Gate Verification:
+Deterministic Layer: Ensures generated responses strictly match schema rules using raw validation parser checks.
+Heuristic Layer: Evaluates vocabulary overlapping distributions using mathematical Jaccard similarity metrics.
+LLM-as-a-Judge Layer: Extracts reference checks to detect hallucination drift before deployment.
+Memory-Optimized Exception Matrix: Restricts object footprint with __slots__ declared throughout the custom hierarchy, guaranteeing resource-efficient tracing when executing heavy parallel batches.
+Pydantic V2 Structural Guards: Models and validates both Golden Datasets and raw generation structures dynamically to block corrupted streams.
