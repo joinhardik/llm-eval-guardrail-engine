@@ -1,0 +1,35 @@
+stages:
+  generate:
+    cmd: python3 -m src.generate
+    deps:
+      - src/generate.py
+      - src/schemas.py
+    params:
+      - generation.concurrency_limit
+    outs:
+      - data/processed/generated_outputs.json
+
+  evaluate:
+    cmd: python3 -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/schemas.py
+      - data/processed/generated_outputs.json
+    outs:
+      - data/processed/evaluation_scores.json
+
+  assert_safety:
+    cmd: python3 -m src.assert_safety
+    deps:
+      - src/assert_safety.py
+      - src/schemas.py
+      - data/processed/evaluation_scores.json
+    params:
+      - eval_criteria.min_semantic_similarity
+      - eval_criteria.max_hallucination_score
+      - eval_criteria.enforce_strict_json
+    outs:
+      - metrics/loss_curve.csv
+    metrics:
+      - metrics/eval.json:
+          cache: false
